@@ -18,9 +18,9 @@ int Material::getCreacion() {
 void Material::setCreacion(int creacion) {
 	this->creacion = creacion;
 }
-Material Material::operator+(Material&) {
-
-}
+//Material Material::operator+(Material&) {
+//
+//}
 Material::~Material()
 {
 }

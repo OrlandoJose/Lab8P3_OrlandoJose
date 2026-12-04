@@ -2,13 +2,14 @@
 #include "Roadmap.h"
 #include "Material.h"
 #include <vector>
-using namespace std;
+#include <string>
 vector<Roadmap*>rr;
 vector<Material*>matnecesarios;
 vector<int>cantidadmaterial;
+using namespace std;
 void agregarmaterial() {
-	string nombre1;
-	int crea;
+	string nombre1="";
+	int crea=0;
 	int cantidad;
 	cout << "Ingrese el nombre del material:" << endl;
 	cin >> nombre1;
@@ -17,7 +18,7 @@ void agregarmaterial() {
 	cout << "Ingrese la cantidad del material recolectado:" << endl;
 	cin >> cantidad;
 	bool si=true;
-	for (int i = 0;i < matnecesarios.size();i++) {
+	for (int i = 0;i <matnecesarios.size();i++) {
 		if (nombre1 == matnecesarios.at(i)->getNombre()) {
 			matnecesarios.at(i)->setCreacion(cantidad);
 			si = true;
@@ -25,8 +26,7 @@ void agregarmaterial() {
 		}
 		else {
 			if (si) {
-				Material* s = new Material(nombre1, crea);
-				matnecesarios.push_back(s);
+				matnecesarios.push_back(new Material(nombre1,crea));
 				cantidadmaterial.push_back(cantidad);
 				cout << "Material creado" << endl;
 			}
@@ -35,12 +35,12 @@ void agregarmaterial() {
 
 }
 void veralmacen() {
-	if (matnecesarios.empty() == true) {
+	if (matnecesarios.empty()) {
 		return;
 	}
 	cout << "Almacen:" << endl;
-	for (int i = 0;i <matnecesarios.size();i++) {
-		cout << i<<"." << "Nombre:" << matnecesarios.at(i)->getNombre()
+	for (int i = 0;i<matnecesarios.size();i++) {
+		cout << i << "." << "Nombre:" << matnecesarios.at(i)->getNombre()
 			<< "| Creacion:" << matnecesarios.at(i)->getCreacion() << "| Cantidad:" << cantidadmaterial.at(i) << endl;
 	}
 }
@@ -49,12 +49,12 @@ void Modificarmaterial() {
 		return;
 	}
 	veralmacen();
-	int indice;
+	int indice=0;
 	cout << "Ingrese el indice del material a modificar:" << endl;
 	cin >> indice;
-	string nombrenuevo;
-	int creacionnuevo;
-	int cantidadnuevo;
+	string nombrenuevo="";
+	int creacionnuevo=0;
+	int cantidadnuevo=0;
 	cout << "Ingrese el nuevo nombre del material:" << endl;
 	cin >> nombrenuevo;
 	matnecesarios.at(indice)->setNombre(nombrenuevo);
@@ -63,7 +63,7 @@ void Modificarmaterial() {
 	matnecesarios.at(indice)->setCreacion(creacionnuevo);
 	cout << "Ingrese la nueva cantidad del material:" << endl;
 	cin >> cantidadnuevo;
-	cantidadmaterial.at(indice) =cantidadnuevo;
+	cantidadmaterial.at(indice)=cantidadnuevo;
 	cout << "Material modificado" << endl;
 }
 void descartarmaterial() {
@@ -71,7 +71,7 @@ void descartarmaterial() {
 		return;
 	}
 	else {
-		int indice;
+		int indice=0;
 		cout << "Ingrese el indice del material a eliminar:" << endl;
 		cin >> indice;
 		matnecesarios.erase(matnecesarios.begin() + indice);
@@ -79,7 +79,7 @@ void descartarmaterial() {
 	}
 }
 void nuevonombre() {
-	string nombrer;
+	string nombrer="";
 	cout << "Ingrese un nombre para el roadmap:" << endl;
 	cin >> nombrer;
 	rr.push_back(new Roadmap(nombrer));
@@ -90,8 +90,8 @@ void aregarroadmaps() {
 		return;
 	}
 	veralmacen();
-	int indice;
-	int indice1;
+	int indice=0;
+	int indice1=0;
 	cout << "Ingrese el indice del roadmap:" << endl;
 	cin >> indice1;
 	cout << "Ingrese el indice del material al cual quiere agregar al roadmap:" << endl;
@@ -101,7 +101,8 @@ void aregarroadmaps() {
 }
 void almacenroadmaps(int indice) {
 	for (int i = 0;i<rr.size();i++) {
-		rr.at(i)->getMaterial();cout<<endl;
+		rr.at(i)->getMaterial();
+		cout<<endl;
 	}
 }
 void verroadmaps() {
@@ -109,10 +110,11 @@ void verroadmaps() {
 		return;
 	}
 	cout << "Los roadmaps disponibles son:" << endl;
-	for (int i = 0;i < rr.size();i++) {
-		cout << "Nombre del roadmap:" << rr.at(i)->getNombre() << " Materiales:";
-		for (int j = 0;j < rr.at(i)->getMaterial().size();j++) {
-
+	for (int i = 0;i <rr.size();i++) {
+		cout << "Nombre del roadmap:" << rr.at(i)->getNombre() << " Materiales:" << endl;
+		for (int j = 0;j <rr.at(i)->getMaterial().size();j++) {
+			cout << rr.at(i)->getMaterial().at(j) << endl;
+		}
 	}
 }
 void eliminardeunroadmap() {
@@ -122,7 +124,8 @@ void eliminardeunroadmap() {
 	int indice;
 	cout << "Ingrese el indice del material que quiere eliminar del roadmap:" << endl;
 	cin >> indice;
-
+	matnecesarios.erase(rr.at(indice)->getMaterial().begin() + indice);
+	cout << "Objeto eliminado" << endl;
 }
 void optimizarformula() {
 	if (rr.empty() == true) {

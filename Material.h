@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <iostream>
 class Roadmap;
 using namespace std;
 class Material {
@@ -12,7 +13,7 @@ public:
 	void setNombre(string nombre);
 	int getCreacion();
 	void setCreacion(int creacion);
-	Material operator+(Material&);
+	//Material operator+(Material&);
 
 	
 	~Material();

@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <iostream>
 #include <vector>
 class Material;
 using namespace std;
@@ -15,8 +16,8 @@ public:
 	vector<int> getcantmaterial();
 	void setMaterial(Material* matnecesario);
 	void setcantmaterial(int cantmaterial1);
-	Roadmap* operator -(Material* var);
-	Roadmap* operator /(int x);
+	//Roadmap* operator -(Material* var);
+	//Roadmap* operator /(int x);
 
 	~Roadmap();
 };
