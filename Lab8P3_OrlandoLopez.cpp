@@ -1,11 +1,11 @@
 #include <iostream>
 #include "Roadmap.h"
 #include "Material.h"
+#include <vector>
 using namespace std;
-static vector<Roadmap*>rr;
-static vector<Material*>matnecesarios;
-static vector<Material*>roadmapmat;
-static vector<int>cantidadmaterial;
+vector<Roadmap*>rr;
+vector<Material*>matnecesarios;
+vector<int>cantidadmaterial;
 void agregarmaterial() {
 	string nombre1;
 	int crea;
@@ -18,8 +18,8 @@ void agregarmaterial() {
 	cin >> cantidad;
 	bool si=true;
 	for (int i = 0;i < matnecesarios.size();i++) {
-		if (nombre1 == matnecesarios[i]->getNombre()) {
-			matnecesarios[i]->setCreacion(crea);
+		if (nombre1 == matnecesarios.at(i)->getNombre()) {
+			matnecesarios.at(i)->setCreacion(cantidad);
 			si = true;
 			cout << "Material modificado" << endl;
 		}
@@ -40,8 +40,8 @@ void veralmacen() {
 	}
 	cout << "Almacen:" << endl;
 	for (int i = 0;i <matnecesarios.size();i++) {
-		cout << i<<"." << "Nombre:" << matnecesarios[i]->getNombre() 
-			<< "| Creacion:" << matnecesarios[i]->getCreacion() << "| Cantidad:"<< cantidadmaterial[i]<< endl;
+		cout << i<<"." << "Nombre:" << matnecesarios.at(i)->getNombre()
+			<< "| Creacion:" << matnecesarios.at(i)->getCreacion() << "| Cantidad:" << cantidadmaterial.at(i) << endl;
 	}
 }
 void Modificarmaterial() {
@@ -57,13 +57,13 @@ void Modificarmaterial() {
 	int cantidadnuevo;
 	cout << "Ingrese el nuevo nombre del material:" << endl;
 	cin >> nombrenuevo;
-	matnecesarios[indice]->setNombre(nombrenuevo);
+	matnecesarios.at(indice)->setNombre(nombrenuevo);
 	cout << "Ingrese el nuevo tiempo del material:" << endl;
 	cin >> creacionnuevo;
-	matnecesarios[indice]->setCreacion(creacionnuevo);
+	matnecesarios.at(indice)->setCreacion(creacionnuevo);
 	cout << "Ingrese la nueva cantidad del material:" << endl;
 	cin >> cantidadnuevo;
-	cantidadmaterial[indice]=cantidadnuevo;
+	cantidadmaterial.at(indice) =cantidadnuevo;
 	cout << "Material modificado" << endl;
 }
 void descartarmaterial() {
@@ -86,12 +86,23 @@ void nuevonombre() {
 	cout << "Roadmap creado" << endl;
 }
 void aregarroadmaps() {
+	if (rr.empty() == true) {
+		return;
+	}
 	veralmacen();
 	int indice;
-	cout << "Ingrese el indice del material al cual quiere agregar el roadmap:" << endl;
+	int indice1;
+	cout << "Ingrese el indice del roadmap:" << endl;
+	cin >> indice1;
+	cout << "Ingrese el indice del material al cual quiere agregar al roadmap:" << endl;
 	cin >> indice;
-
-
+	rr.at(indice1)->setMaterial(matnecesarios.at(indice));
+	rr.at(indice1)->setcantmaterial(cantidadmaterial.at(indice));
+}
+void almacenroadmaps(int indice) {
+	for (int i = 0;i<rr.size();i++) {
+		rr.at(i)->getMaterial();cout<<endl;
+	}
 }
 void verroadmaps() {
 	if (rr.empty() == true) {
@@ -99,7 +110,8 @@ void verroadmaps() {
 	}
 	cout << "Los roadmaps disponibles son:" << endl;
 	for (int i = 0;i < rr.size();i++) {
-		cout << "Nombre del roadmap:" << rr[i]->getNombre()<<"Materiales:"<<;
+		cout << "Nombre del roadmap:" << rr.at(i)->getNombre() << " Materiales:";
+		for (int j = 0;j < rr.at(i)->getMaterial().size();j++) {
 
 	}
 }
