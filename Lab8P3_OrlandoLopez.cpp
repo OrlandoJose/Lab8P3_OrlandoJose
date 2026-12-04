@@ -2,6 +2,10 @@
 #include "Roadmap.h"
 #include "Material.h"
 using namespace std;
+static vector<Roadmap*>rr;
+static vector<Material*>matnecesarios;
+static vector<Material*>roadmapmat;
+static vector<int>cantidadmaterial;
 void agregarmaterial() {
 	string nombre1;
 	int crea;
@@ -13,27 +17,37 @@ void agregarmaterial() {
 	cout << "Ingrese la cantidad del material recolectado:" << endl;
 	cin >> cantidad;
 	bool si=true;
-	for (int i = 0;i < Roadmap::matnecesarios.size();i++) {
-		if (nombre1 == Roadmap::matnecesarios[i]->getNombre()) {
-			Roadmap::matnecesarios[i]->setCreacion(crea);
+	for (int i = 0;i < matnecesarios.size();i++) {
+		if (nombre1 == matnecesarios[i]->getNombre()) {
+			matnecesarios[i]->setCreacion(crea);
+			si = true;
+			cout << "Material modificado" << endl;
 		}
 		else {
 			if (si) {
 				Material* s = new Material(nombre1, crea);
-				Roadmap::matnecesarios.push_back(s);
-				Roadmap::cantidadmaterial.push_back(cantidad);
+				matnecesarios.push_back(s);
+				cantidadmaterial.push_back(cantidad);
+				cout << "Material creado" << endl;
 			}
 		}
 	}
 
 }
 void veralmacen() {
-	for (int i = 0;i < Roadmap::matnecesarios.size();i++) {
-		cout << i<<"." << "Nombre:" << Roadmap::matnecesarios[i]->getNombre() 
-			<< "| Creacion:" << Roadmap::matnecesarios[i]->getCreacion() << "| Cantidad:"<< Roadmap::cantidadmaterial[i]<< endl;
+	if (matnecesarios.empty() == true) {
+		return;
+	}
+	cout << "Almacen:" << endl;
+	for (int i = 0;i <matnecesarios.size();i++) {
+		cout << i<<"." << "Nombre:" << matnecesarios[i]->getNombre() 
+			<< "| Creacion:" << matnecesarios[i]->getCreacion() << "| Cantidad:"<< cantidadmaterial[i]<< endl;
 	}
 }
 void Modificarmaterial() {
+	if (matnecesarios.empty() == true) {
+		return;
+	}
 	veralmacen();
 	int indice;
 	cout << "Ingrese el indice del material a modificar:" << endl;
@@ -43,25 +57,75 @@ void Modificarmaterial() {
 	int cantidadnuevo;
 	cout << "Ingrese el nuevo nombre del material:" << endl;
 	cin >> nombrenuevo;
-	Roadmap::matnecesarios[indice]->setNombre(nombrenuevo);
+	matnecesarios[indice]->setNombre(nombrenuevo);
 	cout << "Ingrese el nuevo tiempo del material:" << endl;
 	cin >> creacionnuevo;
-	Roadmap::matnecesarios[indice]->setCreacion(creacionnuevo);
+	matnecesarios[indice]->setCreacion(creacionnuevo);
 	cout << "Ingrese la nueva cantidad del material:" << endl;
 	cin >> cantidadnuevo;
-	Roadmap::cantidadmaterial[indice]=cantidadnuevo;
-
+	cantidadmaterial[indice]=cantidadnuevo;
+	cout << "Material modificado" << endl;
 }
 void descartarmaterial() {
-	if (Roadmap::matnecesarios.empty() == true) {
+	if (matnecesarios.empty() == true) {
 		return;
 	}
 	else {
 		int indice;
 		cout << "Ingrese el indice del material a eliminar:" << endl;
 		cin >> indice;
-		Roadmap::matnecesarios.erase(Roadmap::matnecesarios.begin() + indice);
+		matnecesarios.erase(matnecesarios.begin() + indice);
+		cout << "Material eliminado" << endl;
+	}
+}
+void nuevonombre() {
+	string nombrer;
+	cout << "Ingrese un nombre para el roadmap:" << endl;
+	cin >> nombrer;
+	rr.push_back(new Roadmap(nombrer));
+	cout << "Roadmap creado" << endl;
+}
+void aregarroadmaps() {
+	veralmacen();
+	int indice;
+	cout << "Ingrese el indice del material al cual quiere agregar el roadmap:" << endl;
+	cin >> indice;
 
+
+}
+void verroadmaps() {
+	if (rr.empty() == true) {
+		return;
+	}
+	cout << "Los roadmaps disponibles son:" << endl;
+	for (int i = 0;i < rr.size();i++) {
+		cout << "Nombre del roadmap:" << rr[i]->getNombre()<<"Materiales:"<<;
+
+	}
+}
+void eliminardeunroadmap() {
+	if (rr.empty() == true) {
+		return;
+	}
+	int indice;
+	cout << "Ingrese el indice del material que quiere eliminar del roadmap:" << endl;
+	cin >> indice;
+
+}
+void optimizarformula() {
+	if (rr.empty() == true) {
+		return;
+	}
+	if (matnecesarios.empty() == true) {
+		return;
+	}
+}
+void sintetizarinventario() {
+	if (rr.empty() == true) {
+		return;
+	}
+	if (matnecesarios.empty() == true) {
+		return;
 	}
 }
 int main()
@@ -99,25 +163,25 @@ int main()
 			break;
 		}
 		 case 5:{
-
+			 nuevonombre();
 			break;}
 		case 6: {
-
+			aregarroadmaps();
 			break;}
 		case 7: {
-
+			verroadmaps();
 			break;
 		}
 		case 8: {
-
+			eliminardeunroadmap();
 			break;
 		}
 		case 9: {
-
+			optimizarformula();
 			break;
 		}
 		case 10: {
-
+			sintetizarinventario();
 			break;
 		}
 			  
