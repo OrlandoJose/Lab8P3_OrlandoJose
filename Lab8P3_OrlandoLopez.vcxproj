@@ -140,6 +140,12 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Lab8P3_OrlandoLopez.cpp" />
+    <ClCompile Include="Roadmap.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Material.cpp" />
+    <ClInclude Include="Material.h" />
+    <ClInclude Include="Roadmap.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

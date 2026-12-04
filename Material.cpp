@@ -1,5 +1,7 @@
-
+#include <iostream>
+#include "Roadmap.h"
 #include "Material.h"
+using namespace std;
 Material::Material(string nombre, int creacion) {
 	this->nombre = nombre;
 	this->creacion = creacion;
@@ -19,6 +21,8 @@ void Material::setCreacion(int creacion) {
 Material Material::operator+(Material&) {
 
 }
-Material::~Material() {
-	delete receta;
+Material::~Material()
+{
 }
+
+

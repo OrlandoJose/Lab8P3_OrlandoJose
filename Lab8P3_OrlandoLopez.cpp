@@ -2,6 +2,33 @@
 #include "Roadmap.h"
 #include "Material.h"
 using namespace std;
+void agregarmaterial() {
+	string nombre1;
+	int crea;
+	cout << "Ingrese el nombre del material:" << endl;
+	cin >> nombre1;
+	cout << "Ingrese el tiempo de obtencion o de creacion:" << endl;
+	cin >> crea;
+	bool si=true;
+	for (int i = 0;i < Roadmap::matnecesarios.size();i++) {
+		if (nombre1 == Roadmap::matnecesarios[i]->getNombre()) {
+			Roadmap::matnecesarios[i]->setCreacion(crea);
+		}
+		else {
+			if (si) {
+				Material* s = new Material(nombre1, crea);
+				Roadmap::matnecesarios.push_back(s);
+			}
+		}
+	}
+
+}
+void veralmacen() {
+	for (int i = 0;i < Roadmap::matnecesarios.size();i++) {
+		cout << i<<"." << "Nombre:" << Roadmap::matnecesarios[i]->getNombre() 
+			<< "Creacion:" << Roadmap::matnecesarios[i]->getCreacion() << endl;
+	}
+}
 int main()
 {
 	int opcion = 1;
@@ -21,11 +48,11 @@ int main()
 		cout << "Ingrese una opcion:" << endl;
 		switch (opcion) {
 		case 1: {
-
+			agregarmaterial();
 			break;
 		}
 		case 2: {
-
+			veralmacen();
 			break;
 		}
 		case 3: {
