@@ -1,7 +1,6 @@
 #pragma once
 #include <string>
-#include "Roadmap.h"
-#include "Material.h"
+class Roadmap;
 using namespace std;
 class Material {
 	string nombre;

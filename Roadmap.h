@@ -1,8 +1,7 @@
 #pragma once
 #include <string>
 #include <vector>
-#include "Roadmap.h"
-#include "Material.h"
+class Material;
 using namespace std;
 class Roadmap {
 	string nombre;
@@ -15,6 +14,6 @@ public:
 	string getNombre();
 	Roadmap operator -(Material*);
 	Roadmap operator /(int);
-	
+	void agregar();
 	~Roadmap();
 };

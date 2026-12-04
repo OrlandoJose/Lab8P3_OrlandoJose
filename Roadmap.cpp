@@ -13,7 +13,7 @@ Roadmap Roadmap::operator -(Material*) {
 
 }
 Roadmap Roadmap::operator /(int) {
-
+	
 }
 Roadmap::~Roadmap() {
 }
